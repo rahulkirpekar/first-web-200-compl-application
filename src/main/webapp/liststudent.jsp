@@ -315,12 +315,12 @@
 
                         <div class="action-buttons">
 
-                            <a href="EditStudentServlet?rno=<%=s.getRno()%>"
+                            <a href="EditStudentServlet?id=<%=s.getRno()%>"
                                class="btn edit-btn">
                                 EDIT
                             </a>
 
-                            <a href="DeleteStudentServlet?rno=<%=s.getRno()%>"
+                            <a href="DeleteStudentServlet?id=<%=s.getRno()%>"
                                class="btn delete-btn"
                                onclick="return confirm('Are you sure you want to delete this student?');">
                                 DELETE
@@ -347,9 +347,7 @@
                 </tr>
 
                 <%
-
                     }
-
                 %>
 
             </tbody>

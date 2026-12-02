@@ -52,6 +52,9 @@ public class StudentDao
 		return rowsAffected;
 	}
 
+	
+	
+	
 	public ArrayList<StudentBean> getStudentRecords() 
 	{
 		String selectQuery = "SELECT * FROM student";
@@ -112,4 +115,33 @@ public class StudentDao
 //		}
 //		
 //	}
+
+	public int deleteStudentById(int id) 
+	{
+		String deleteStudentBuRno = "DELETE FROM student WHERE id=?";
+		
+		Connection conn = DBConnection.getConnection();
+		PreparedStatement pstmt = null;
+		int rowsAffected = 0;
+		if (conn!=null) 
+		{
+			try 
+			{
+				pstmt = conn.prepareStatement(deleteStudentBuRno);
+				
+				pstmt.setInt(1, id);
+				
+				rowsAffected = pstmt.executeUpdate();
+			} 
+			catch (Exception e) 
+			{
+				e.printStackTrace();
+			}
+		} 
+		else 
+		{
+			System.out.println("StudentDao--deleteStudentByRno() Db not connected");
+		}
+		return rowsAffected;
+	}
 }
