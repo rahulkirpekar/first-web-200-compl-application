@@ -144,4 +144,62 @@ public class StudentDao
 		}
 		return rowsAffected;
 	}
+
+
+
+
+	public StudentBean getStudentByRno(int rno) 
+	{
+		String selectQuery = "SELECT * FROM student WHERE id="+rno;
+		
+		Connection conn = DBConnection.getConnection(); 
+		Statement stmt = null;
+		ResultSet rs = null;
+		StudentBean sbean = null;
+		if (conn != null) 
+		{
+			try 
+			{
+				stmt = conn.createStatement();
+			
+				rs = stmt.executeQuery(selectQuery);
+				
+				while (rs.next()) 
+				{
+					int id = rs.getInt(1);                  
+					String fullName =   rs.getString(2);
+					int age      =   rs.getInt(3) ;
+					String course   =   rs.getString(4) ;
+					String gender   =   rs.getString(5) ;
+					String hobbies  =   rs.getString(6) ;
+					String dob      =   rs.getString(7) ;
+					String email    =   rs.getString(8) ;
+					String mobile   =   rs.getString(9) ;
+					String address  =   rs.getString(10) ;
+					
+					String hobby[] = hobbies.split(",");
+					
+					sbean  = new StudentBean(id, fullName, age, course, gender, hobby, dob, email, mobile, address);
+					
+				}
+			} catch (SQLException e) 
+			{
+				e.printStackTrace();
+			}
+		} 
+		else 
+		{
+			System.out.println("StudentDao - Db not connected");
+		}
+		return sbean;
+	}
+//	public static void main(String[] args) 
+//	{
+//		StudentDao dao = new StudentDao();
+//		
+//		StudentBean sbean= dao.getStudentByRno(3);
+//				
+//		System.out.println(sbean);
+//		
+//	}
 }

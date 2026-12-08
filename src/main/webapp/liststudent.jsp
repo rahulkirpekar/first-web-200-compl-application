@@ -325,35 +325,25 @@
                                onclick="return confirm('Are you sure you want to delete this student?');">
                                 DELETE
                             </a>
-
                         </div>
-
                     </td>
-
                 </tr>
-
                 <%
-
                         }
-
-                    } else {
-
+                    } 
+                    else 
+                    {
                 %>
-
                 <tr>
                     <td colspan="11" class="no-records">
                         No Student Records Found!
                     </td>
                 </tr>
-
                 <%
                     }
                 %>
-
             </tbody>
-
         </table>
-
     </div>
 
     <!-- Footer -->
