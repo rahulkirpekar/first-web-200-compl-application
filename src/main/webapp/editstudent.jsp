@@ -175,8 +175,11 @@ function confirmLogout() {
 
     <form action="UpdateStudentServlet" method="post">
 
+  		<label>Student Rno</label>
+        <input type="text" name="rno" value="${sbean.rno}" readonly="readonly"> 
+
         <label>Full Name <span class="error">${fullNameErr}</span></label>
-        <input type="text" name="fullname" value="${sbean.fullName}">
+        <input type="text" name="fullName" value="${sbean.fullName}">
 
         <label>Age <span class="error">${ageErr}</span></label>
         <input type="number" name="age" value="${sbean.age}">

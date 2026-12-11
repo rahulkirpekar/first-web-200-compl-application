@@ -193,13 +193,46 @@ public class StudentDao
 		}
 		return sbean;
 	}
-//	public static void main(String[] args) 
-//	{
-//		StudentDao dao = new StudentDao();
-//		
-//		StudentBean sbean= dao.getStudentByRno(3);
-//				
-//		System.out.println(sbean);
-//		
-//	}
+
+	public int updateStudent(StudentBean sbean, int rno) 
+	{
+		String updateQuery = "UPDATE student SET fullName=?,age=?,course=?,gender=?,hobbies=?,dob=?,email=?,mobile=?,address=? WHERE id = ?";
+
+		Connection conn = DBConnection.getConnection();
+		PreparedStatement pstmt = null;
+		int rowsAffected = 0;
+		
+		System.out.println("sbean.getHobbiesStr() : " + sbean.getHobbiesStr());
+		
+		if (conn != null) 
+		{
+			try 
+			{
+				pstmt = conn.prepareStatement(updateQuery);
+			
+				pstmt.setString(1, sbean.getFullName());
+				pstmt.setInt(2,sbean.getAge());
+				pstmt.setString(3, sbean.getCourse());
+				pstmt.setString(4, sbean.getGender());
+				pstmt.setString(5, sbean.getHobbiesStr());
+				pstmt.setString(6, sbean.getDob());
+				pstmt.setString(7, sbean.getEmail());
+				pstmt.setString(8,sbean.getMobile());
+				pstmt.setString(9, sbean.getAddress());
+				
+				pstmt.setInt(10,rno);
+				
+				rowsAffected = pstmt.executeUpdate();
+			} 
+			catch (SQLException e) 
+			{
+				e.printStackTrace();
+			}
+		} 
+		else 
+		{
+			System.out.println("Db not connected");
+		}
+		return rowsAffected;
+	}
 }
